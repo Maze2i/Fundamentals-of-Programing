@@ -57,9 +57,8 @@ int main(){
         for(int i=0;i<n;i++){
             scanf("%hd %hd %s",&(houses[i].x),&(houses[i].y),houses[i].name);
         }
-        qsort((void*) houses,n,sizeof(hobbit),hobbit_cmp);
+        qsort((void*) houses,n,sizeof(hobbit), (__compar_fn_t) hobbit_cmp);
         solve(houses,n);
-
     }
 
     return 0;
