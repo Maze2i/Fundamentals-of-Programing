@@ -1,12 +1,25 @@
 #include <iostream>
 using namespace std;
-int bin_mult(int a, int b){
+int bin_add(int a, int b){
+    int temp;
     while(b!=0){
-        a = a^b;
-        b = a^b;
+        temp = a^b;
+        b = a&b;
         b<<=1;
+        a = temp;
     }
     return a;
+}
+int bin_mult(int a,int b){
+    int first;
+    int ans = 0;
+    while(b!=0){
+        first = b&1;
+        if (first) ans = bin_add(ans,a);
+        a <<= 1;
+        b >>= 1;
+    }
+    return ans;
 }
 int NWD_iter(int a,int b){
     int ans = 1;
